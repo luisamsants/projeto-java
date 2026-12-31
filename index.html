@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Projetos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>Sistema de<span>Projetos</span></header>
+  <div class="app">
+    <nav>
+      <a href="#projetos">Projetos</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+    <main>
+      <p id="aviso" role="alert"></p>
+
+      <section id="projetos">
+        <div class="topo"><h1>Projetos</h1><button id="novo" class="verde">Novo +</button></div>
+        <div class="tabela">
+          <table>
+            <thead><tr><th>ID</th><th>Nome</th><th>Categoria</th><th>Descrição</th><th>Status</th></tr></thead>
+            <tbody id="linhas"></tbody>
+          </table>
+        </div>
+        <div class="acoes">
+          <button id="alterar" class="roxo" disabled>Alterar</button>
+          <button id="excluir" class="vermelho" disabled>Excluir</button>
+        </div>
+      </section>
+
+      <section id="dashboard" hidden>
+        <h1>Dashboard</h1>
+        <div class="grade">
+          <article><h2>Projetos por status</h2><div id="barras"></div></article>
+          <article class="rosa"><h2>Projetos por categoria</h2><div id="rosca" class="grafico"></div></article>
+          <article class="largo"><h2>Horas estimadas por projeto</h2><div id="pizza" class="grafico"></div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="modal">
+    <div class="janela"><span id="titulo"></span><button type="button" id="fechar" aria-label="Fechar">✕</button></div>
+    <form id="form" method="dialog">
+      <label>Id: <input name="id" readonly></label>
+      <label>Nome: <input name="nome" required></label>
+      <label>Descrição: <input name="descricao" required></label>
+      <label>Categoria: <select name="categoria"><option>Software</option><option selected>Web</option><option>Mobile</option></select></label>
+      <label>Status: <select name="status"><option>Planejado</option><option>Em desenvolvimento</option><option>Concluído</option></select></label>
+      <div class="botoes">
+        <button id="salvar">Cadastrar</button>
+        <button type="button" id="limpar">Limpar</button>
+        <button type="button" id="cancelar">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
